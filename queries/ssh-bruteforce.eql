@@ -1,0 +1,7 @@
+sequence by source.ip with maxspan=5m
+  [any where event.category == "authentication"
+    and event.outcome == "failure"
+    and event.action == "ssh_login"]
+  [any where event.category == "authentication"
+    and event.outcome == "failure"
+    and event.action == "ssh_login"]

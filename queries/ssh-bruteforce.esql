@@ -1,0 +1,4 @@
+FROM soc-logs-*
+| WHERE event.action == "ssh_login" AND event.outcome == "failure"
+| STATS failed_attempts = COUNT(*) BY source.ip, user.name
+| SORT failed_attempts DESC

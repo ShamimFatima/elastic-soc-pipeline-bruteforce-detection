@@ -1,0 +1,25 @@
+filebeat.inputs:
+  - type: filestream
+    id: ssh-auth
+    enabled: true
+    paths:
+      - /hostlogs/sshd.log
+    fields_under_root: true
+    fields:
+      event:
+        module: system
+
+  - type: filestream
+    id: linux-audit
+    enabled: true
+    paths:
+      - /hostaudit/audit.log
+    fields_under_root: true
+    fields:
+      event:
+        module: auditd
+
+output.logstash:
+  hosts: ["logstash:5045"]
+
+logging.level: info

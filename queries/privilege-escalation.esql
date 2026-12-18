@@ -1,0 +1,5 @@
+FROM soc-logs-*
+| WHERE event.module == "auditd"
+  AND (message LIKE "*sudoers*" OR message LIKE "*sudo*")
+| KEEP @timestamp, host.name, user.name, message
+| SORT @timestamp DESC
